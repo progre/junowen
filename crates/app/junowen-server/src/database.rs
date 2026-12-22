@@ -8,7 +8,7 @@ pub use file::File;
 
 use anyhow::Result;
 use getset::{Getters, Setters};
-use junowen_lib::connection::signaling::CompressedSdp;
+use junowen_connection::signaling::CompressedSdp;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Deserialize, Getters, Serialize, new)]

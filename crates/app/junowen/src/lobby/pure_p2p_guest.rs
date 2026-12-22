@@ -1,14 +1,11 @@
 use std::ffi::c_void;
 
 use clipboard_win::set_clipboard_string;
-use junowen_lib::{
-    Th19,
-    connection::{
-        BATTLE_PROTOCOL,
-        signaling::{SignalingCodeType, socket::async_read_write_socket::SignalingServerMessage},
-    },
-    structs::input_devices::InputValue,
+use junowen_connection::{
+    BATTLE_PROTOCOL,
+    signaling::{SignalingCodeType, socket::async_read_write_socket::SignalingServerMessage},
 };
+use junowen_lib::{Th19, structs::input_devices::InputValue};
 use rust_i18n::t;
 use tokio::sync::mpsc;
 

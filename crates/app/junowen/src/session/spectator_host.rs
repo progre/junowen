@@ -1,6 +1,6 @@
 use anyhow::Result;
 use getset::{CopyGetters, Getters, Setters};
-use junowen_lib::connection::{DataChannel, PeerConnection};
+use junowen_connection::{DataChannel, PeerConnection};
 use tracing::info;
 
 use super::{

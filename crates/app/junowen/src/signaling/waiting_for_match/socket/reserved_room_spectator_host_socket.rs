@@ -3,13 +3,11 @@ use std::time::Duration;
 use anyhow::{Result, bail};
 use async_trait::async_trait;
 
-use junowen_lib::{
-    connection::{
-        SPECTATOR_PROTOCOL,
-        signaling::{
-            CompressedSdp,
-            socket::{OfferResponse, SignalingSocket},
-        },
+use junowen_connection::{
+    SPECTATOR_PROTOCOL,
+    signaling::{
+        CompressedSdp,
+        socket::{OfferResponse, SignalingSocket},
     },
     signaling_server::reserved_room::{
         PostReservedRoomKeepRequestBody, PostReservedRoomKeepResponse,

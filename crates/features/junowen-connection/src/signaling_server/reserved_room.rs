@@ -6,7 +6,7 @@ use http::StatusCode;
 use serde::Deserialize;
 use serde::Serialize;
 
-use crate::connection::signaling::CompressedSdp;
+use crate::signaling::CompressedSdp;
 
 use super::room::PostRoomKeepResponse;
 use super::room::PutRoomResponse;

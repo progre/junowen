@@ -2,7 +2,7 @@ use std::{net::SocketAddr, time::Duration};
 
 use anyhow::{Context, Result, bail};
 use async_trait::async_trait;
-use junowen_lib::connection::signaling::{
+use junowen_connection::signaling::{
     CompressedSdp,
     socket::{AsyncReadWriteServerSocket, DEFAULT_STUN_SERVER_URL, OfferResponse, SignalingSocket},
 };

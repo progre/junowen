@@ -2021,6 +2021,7 @@ dependencies = [
  "clipboard-win",
  "derive-new",
  "getset",
+ "junowen-connection",
  "junowen-direct3d",
  "junowen-lib",
  "reqwest",
@@ -2044,6 +2045,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "junowen-connection"
+version = "1.2.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "clipboard-win",
+ "derive-new",
+ "flate2",
+ "getset",
+ "http 1.1.0",
+ "regex",
+ "rmp-serde",
+ "serde",
+ "serde_json",
+ "sys-locale",
+ "tokio",
+ "toml 0.8.19",
+ "tracing",
+ "webrtc",
+]
+
+[[package]]
 name = "junowen-direct3d"
 version = "1.2.0"
 dependencies = [
@@ -2056,30 +2081,16 @@ name = "junowen-lib"
 version = "1.2.0"
 dependencies = [
  "anyhow",
- "async-trait",
- "base64 0.22.1",
- "bytes",
- "clipboard-win",
  "derivative",
  "derive-new",
  "flagset",
- "flate2",
  "getset",
  "hex-literal",
- "http 1.1.0",
  "num_enum",
- "regex",
- "rmp-serde",
  "serde",
- "serde_json",
  "sha3",
- "sys-locale",
  "thiserror 2.0.11",
- "tokio",
- "toml 0.8.19",
  "tracing",
- "uuid",
- "webrtc",
  "windows 0.59.0",
 ]
 
@@ -2099,7 +2110,7 @@ dependencies = [
  "clap",
  "derive-new",
  "getset",
- "junowen-lib",
+ "junowen-connection",
  "lambda_http",
  "once_cell",
  "openssl",

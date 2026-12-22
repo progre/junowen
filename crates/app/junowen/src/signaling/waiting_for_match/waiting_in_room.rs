@@ -2,7 +2,7 @@ use std::time::{Duration, Instant};
 
 use anyhow::Error;
 use getset::Getters;
-use junowen_lib::connection::{DataChannel, PeerConnection, signaling::socket::SignalingSocket};
+use junowen_connection::{DataChannel, PeerConnection, signaling::socket::SignalingSocket};
 use tokio::{
     sync::{
         mpsc::{self},

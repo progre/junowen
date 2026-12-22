@@ -4,7 +4,7 @@ use getset::Getters;
 use http::StatusCode;
 use serde::{Deserialize, Serialize};
 
-use crate::connection::signaling::CompressedSdp;
+use crate::signaling::CompressedSdp;
 
 #[derive(Deserialize, Serialize, Getters, new)]
 pub struct RequestBody {

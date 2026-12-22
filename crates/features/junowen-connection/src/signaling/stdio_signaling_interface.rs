@@ -4,7 +4,7 @@ use anyhow::Result;
 use clipboard_win::set_clipboard_string;
 use tokio::net::windows::named_pipe::NamedPipeClient;
 
-use crate::{connection::signaling::SignalingCodeType, lang::Lang};
+use crate::{lang::Lang, signaling::SignalingCodeType};
 
 use super::{
     CompressedSdp,

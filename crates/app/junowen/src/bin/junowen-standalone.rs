@@ -2,7 +2,8 @@ mod lang;
 
 use std::{env::current_exe, process::ExitCode};
 
-use junowen_lib::{hook_utils::do_dll_injection, lang::Lang};
+use junowen_connection::lang::Lang;
+use junowen_lib::hook_utils::do_dll_injection;
 use sys_locale::get_locales;
 
 use crate::lang::to_lang_source;

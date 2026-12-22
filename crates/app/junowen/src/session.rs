@@ -8,7 +8,7 @@ use std::sync::mpsc;
 
 use anyhow::Result;
 use bytes::Bytes;
-use junowen_lib::connection::DataChannel;
+use junowen_connection::DataChannel;
 use rmp_serde::decode::Error;
 use serde::Serialize;
 use tokio::spawn;

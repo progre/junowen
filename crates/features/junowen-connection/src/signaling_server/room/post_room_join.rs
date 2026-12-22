@@ -3,7 +3,7 @@ use derive_new::new;
 use http::StatusCode;
 use serde::{Deserialize, Serialize};
 
-use crate::connection::signaling::CompressedSdp;
+use crate::signaling::CompressedSdp;
 
 #[derive(Deserialize, Serialize, new)]
 pub struct RequestBody {

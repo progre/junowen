@@ -20,8 +20,9 @@ anyhow.workspace = true
 async-trait.workspace = true
 bytes.workspace = true
 clipboard-win.workspace = true
-derive-new = "0.6.0"
-getset = "0.1.2"
+derive-new.workspace = true
+getset.workspace = true
+junowen-connection.workspace = true
 junowen-direct3d.workspace = true
 junowen-lib.workspace = true
 reqwest = { version = "0.12.7", features = ["json"] }
@@ -29,7 +30,7 @@ rmp-serde.workspace = true
 rust-i18n = "3.1.2"
 serde.workspace = true
 serde_json.workspace = true
-sys-locale = "0.3.1"
+sys-locale.workspace = true
 thiserror.workspace = true
 time = { version = "0.3.36", features = [] }
 tokio.workspace = true

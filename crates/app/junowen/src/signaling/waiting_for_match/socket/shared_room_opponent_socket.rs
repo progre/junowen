@@ -2,8 +2,8 @@ use std::time::Duration;
 
 use anyhow::{Result, bail};
 use async_trait::async_trait;
-use junowen_lib::{
-    connection::signaling::{
+use junowen_connection::{
+    signaling::{
         CompressedSdp,
         socket::{OfferResponse, SignalingSocket},
     },

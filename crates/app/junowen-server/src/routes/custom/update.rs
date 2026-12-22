@@ -1,5 +1,5 @@
 use anyhow::Result;
-use junowen_lib::signaling_server::{
+use junowen_connection::signaling_server::{
     custom::{PostSharedRoomKeepRequestBody, PostSharedRoomKeepResponse},
     room::{
         PostRoomJoinRequestBody, PostRoomJoinResponse, PostRoomKeepResponse,

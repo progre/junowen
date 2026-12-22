@@ -1,6 +1,6 @@
 use anyhow::Result;
 use async_trait::async_trait;
-use junowen_lib::connection::signaling::CompressedSdp;
+use junowen_connection::signaling::CompressedSdp;
 use serde_json::Value;
 use tokio::fs;
 

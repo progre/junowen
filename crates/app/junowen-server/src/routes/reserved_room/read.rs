@@ -1,5 +1,5 @@
 use anyhow::Result;
-use junowen_lib::signaling_server::reserved_room::{
+use junowen_connection::signaling_server::reserved_room::{
     GetReservedRoomResponse, GetReservedRoomResponseOkBody,
 };
 

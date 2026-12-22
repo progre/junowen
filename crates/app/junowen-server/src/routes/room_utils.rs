@@ -3,7 +3,7 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-use junowen_lib::signaling_server::room::{PostRoomKeepResponse, PutRoomResponse};
+use junowen_connection::signaling_server::room::{PostRoomKeepResponse, PutRoomResponse};
 use lambda_http::{Body, Response};
 use serde::{Deserialize, Serialize};
 

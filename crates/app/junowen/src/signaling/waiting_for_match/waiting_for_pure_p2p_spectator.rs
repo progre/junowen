@@ -2,17 +2,14 @@ use std::mem;
 
 use anyhow::Result;
 use clipboard_win::{get_clipboard_string, set_clipboard_string};
-use junowen_lib::{
-    Th19,
-    connection::{
-        SPECTATOR_PROTOCOL,
-        signaling::{
-            SignalingCodeType, parse_signaling_code,
-            socket::async_read_write_socket::SignalingServerMessage,
-        },
+use junowen_connection::{
+    SPECTATOR_PROTOCOL,
+    signaling::{
+        SignalingCodeType, parse_signaling_code,
+        socket::async_read_write_socket::SignalingServerMessage,
     },
-    structs::app::MainMenu,
 };
+use junowen_lib::{Th19, structs::app::MainMenu};
 use tokio::sync::mpsc;
 use tracing::info;
 

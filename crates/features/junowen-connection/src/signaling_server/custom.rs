@@ -2,7 +2,7 @@ use derive_new::new;
 use getset::Getters;
 use serde::{Deserialize, Serialize};
 
-use crate::connection::signaling::CompressedSdp;
+use crate::signaling::CompressedSdp;
 
 use super::room::{PostRoomKeepResponse, PutRoomResponse, PutRoomResponseAnswerBody};
 

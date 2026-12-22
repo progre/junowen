@@ -1,8 +1,6 @@
 use clipboard_win::get_clipboard_string;
-use junowen_lib::{
-    Th19,
-    connection::signaling::{CompressedSdp, SignalingCodeType, parse_signaling_code},
-};
+use junowen_connection::signaling::{CompressedSdp, SignalingCodeType, parse_signaling_code};
+use junowen_lib::Th19;
 
 /// クリップボードから期待した種類のシグナリングコードを取り出す。
 /// 取り出せなければブザーを鳴らして None を返す。

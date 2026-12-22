@@ -1,0 +1,31 @@
+[package]
+name = "junowen-connection"
+edition = "2024"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+base64 = "0.22.1"
+bytes.workspace = true
+derive-new.workspace = true
+flate2 = "1.0.32"
+getset.workspace = true
+http = "1.1.0"
+regex = "1.10.6"
+rmp-serde.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+webrtc = "0.11.0"
+
+[target.'cfg(windows)'.dependencies]
+clipboard-win.workspace = true
+sys-locale.workspace = true
+toml.workspace = true
+
+[lints.clippy]
+self_named_module_files = "warn"

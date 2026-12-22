@@ -1,4 +1,4 @@
-use junowen_lib::connection::{BATTLE_PROTOCOL, SPECTATOR_PROTOCOL, signaling::SignalingCodeType};
+use junowen_connection::{BATTLE_PROTOCOL, SPECTATOR_PROTOCOL, signaling::SignalingCodeType};
 
 use crate::session::{battle::BattleSession, spectator::SpectatorSession};
 

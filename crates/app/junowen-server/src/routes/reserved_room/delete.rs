@@ -1,5 +1,5 @@
 use anyhow::Result;
-use junowen_lib::signaling_server::room::{DeleteRoomRequestBody, DeleteRoomResponse};
+use junowen_connection::signaling_server::room::{DeleteRoomRequestBody, DeleteRoomResponse};
 use tracing::info;
 
 use crate::database::ReservedRoomTables;

@@ -8,7 +8,7 @@ use std::time::Duration;
 use anyhow::{Context, Result};
 use async_trait::async_trait;
 
-use crate::connection::data_channel::DataChannel;
+use crate::data_channel::DataChannel;
 
 use super::super::peer_connection::{BATTLE_PROTOCOL, PeerConnection};
 

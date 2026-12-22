@@ -4,7 +4,7 @@ use aws_sdk_dynamodb::{
     error::SdkError,
     types::{AttributeValue, ReturnValue},
 };
-use junowen_lib::connection::signaling::CompressedSdp;
+use junowen_connection::signaling::CompressedSdp;
 use serde_dynamo::from_item;
 
 use crate::database::{

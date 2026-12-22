@@ -1,5 +1,5 @@
 use anyhow::{bail, Result};
-use junowen_lib::signaling_server::{
+use junowen_connection::signaling_server::{
     reserved_room::{PutReservedRoomResponse, PutReservedRoomResponseConflictBody},
     room::{PutRoomRequestBody, PutRoomResponseAnswerBody, PutRoomResponseWaitingBody},
 };
