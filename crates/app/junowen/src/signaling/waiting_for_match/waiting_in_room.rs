@@ -20,17 +20,16 @@ use crate::{
         battle::BattleSession, spectator::SpectatorSession, spectator_host::SpectatorHostSession,
     },
     signaling::waiting_for_match::{
-        reserved_room_opponent_socket::SignalingServerReservedRoomOpponentSocket,
-        reserved_room_spectator_host_socket::SignalingServerReservedRoomSpectatorHostSocket,
-        shared_room_opponent_socket::SignalingServerSharedRoomOpponentSocket,
-        tcp_signaling_guest_socket::TcpSignalingGuestSocket,
-        tcp_signaling_host_socket::TcpSignalingHostSocket,
-        waiting_for_spectator::WaitingForPureP2pSpectator,
+        WaitingForPureP2pSpectator, WaitingForSpectator,
+        socket::{
+            reserved_room_opponent_socket::SignalingServerReservedRoomOpponentSocket,
+            reserved_room_spectator_host_socket::SignalingServerReservedRoomSpectatorHostSocket,
+            reserved_room_spectator_socket::SignalingServerReservedRoomSpectatorSocket,
+            shared_room_opponent_socket::SignalingServerSharedRoomOpponentSocket,
+            tcp_signaling_guest_socket::TcpSignalingGuestSocket,
+            tcp_signaling_host_socket::TcpSignalingHostSocket,
+        },
     },
-};
-
-use super::{
-    WaitingForSpectator, reserved_room_spectator_socket::SignalingServerReservedRoomSpectatorSocket,
 };
 
 pub struct RoomKey(String);

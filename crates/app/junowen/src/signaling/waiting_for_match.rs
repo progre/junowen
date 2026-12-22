@@ -1,10 +1,5 @@
-mod reserved_room_opponent_socket;
-mod reserved_room_spectator_host_socket;
-mod reserved_room_spectator_socket;
-mod shared_room_opponent_socket;
 mod socket;
-mod tcp_signaling_guest_socket;
-mod tcp_signaling_host_socket;
+mod waiting_for_pure_p2p_spectator;
 pub mod waiting_for_spectator;
 mod waiting_in_room;
 
@@ -13,7 +8,8 @@ use tokio::sync::mpsc;
 
 use crate::session::{battle::BattleSession, spectator::SpectatorSession};
 
-pub use waiting_for_spectator::{WaitingForPureP2pSpectator, WaitingForSpectator};
+pub use waiting_for_pure_p2p_spectator::WaitingForPureP2pSpectator;
+pub use waiting_for_spectator::WaitingForSpectator;
 pub use waiting_in_room::{
     WaitingForOpponentInReservedRoom, WaitingForOpponentInSharedRoom,
     WaitingForOpponentOverTcpSignaling, WaitingForSpectatorHostInReservedRoom, WaitingInRoom,

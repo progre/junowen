@@ -1,3 +1,10 @@
+pub mod reserved_room_opponent_socket;
+pub mod reserved_room_spectator_host_socket;
+pub mod reserved_room_spectator_socket;
+pub mod shared_room_opponent_socket;
+pub mod tcp_signaling_guest_socket;
+pub mod tcp_signaling_host_socket;
+
 use std::time::Duration;
 
 use anyhow::{Result, bail};

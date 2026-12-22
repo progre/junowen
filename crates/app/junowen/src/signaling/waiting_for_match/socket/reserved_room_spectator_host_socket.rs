@@ -21,7 +21,9 @@ use tracing::info;
 
 use crate::signaling::waiting_for_match::socket::retry_after;
 
-use super::{encode_room_name, socket::sleep_or_abort_and_delete_room};
+use crate::signaling::waiting_for_match::{
+    encode_room_name, socket::sleep_or_abort_and_delete_room,
+};
 
 pub struct SignalingServerReservedRoomSpectatorHostSocket {
     client: reqwest::Client,

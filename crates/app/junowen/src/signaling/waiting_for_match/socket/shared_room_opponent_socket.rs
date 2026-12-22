@@ -17,7 +17,7 @@ use junowen_lib::{
 use tokio::sync::watch;
 use tracing::info;
 
-use super::{
+use crate::signaling::waiting_for_match::{
     encode_room_name,
     socket::{retry_after, sleep_or_abort_and_delete_room},
 };
