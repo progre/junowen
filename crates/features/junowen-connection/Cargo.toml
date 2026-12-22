@@ -22,10 +22,8 @@ tokio.workspace = true
 tracing.workspace = true
 webrtc = "0.11.0"
 
-[target.'cfg(windows)'.dependencies]
+[target.'cfg(windows)'.dev-dependencies]
 clipboard-win.workspace = true
-sys-locale.workspace = true
-toml.workspace = true
 
 [lints.clippy]
 self_named_module_files = "warn"

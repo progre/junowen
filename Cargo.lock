@@ -2063,9 +2063,7 @@ dependencies = [
  "rmp-serde",
  "serde",
  "serde_json",
- "sys-locale",
  "tokio",
- "toml 0.8.19",
  "tracing",
  "webrtc",
 ]
