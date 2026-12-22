@@ -86,7 +86,7 @@ impl BattleSession {
                     _ => Some(Some(main_menu)),
                 }
             }
-            BattleSessionStateState::GameLoading { .. } => {
+            BattleSessionStateState::GameLoading => {
                 let Some(round_frame) = th19.round_frame() else {
                     return Some(None);
                 };
@@ -104,7 +104,7 @@ impl BattleSession {
                 self.change_to_back_to_select();
                 Some(None)
             }
-            BattleSessionStateState::BackToSelect { .. } => {
+            BattleSessionStateState::BackToSelect => {
                 let Some(main_menu) = th19.app().main_loop_tasks().find_main_menu() else {
                     return Some(None);
                 };
@@ -130,11 +130,11 @@ impl BattleSession {
                 menu.unwrap(),
                 th19,
             )?,
-            BattleSessionStateState::GameLoading { .. } => {}
+            BattleSessionStateState::GameLoading => {}
             BattleSessionStateState::Game(game) => {
                 game.update_th19(&mut self.props, &mut self.spectator_host_state, th19)?
             }
-            BattleSessionStateState::BackToSelect { .. } => {}
+            BattleSessionStateState::BackToSelect => {}
         }
         Ok(())
     }
@@ -147,9 +147,9 @@ impl BattleSession {
                 &mut self.spectator_host_state,
                 th19,
             )?,
-            BattleSessionStateState::GameLoading { .. } => {}
+            BattleSessionStateState::GameLoading => {}
             BattleSessionStateState::Game { .. } => {}
-            BattleSessionStateState::BackToSelect { .. } => {}
+            BattleSessionStateState::BackToSelect => {}
         }
         Ok(())
     }

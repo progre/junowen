@@ -15,7 +15,7 @@ winres = "0.1"
 
 [dependencies]
 anyhow.workspace = true
-junowen-th19 = { path = "../../features/junowen-th19" }
+junowen-th19.workspace = true
 windows.workspace = true
 
 [package.metadata.winres]

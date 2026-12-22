@@ -15,19 +15,14 @@ pub struct Player {
     _unknown3: [u8; 0x30],
 }
 
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, Default, PartialEq)]
 #[repr(u32)]
 pub enum Difficulty {
     Easy,
+    #[default]
     Normal,
     Hard,
     Lunatic,
-}
-
-impl Default for Difficulty {
-    fn default() -> Self {
-        Self::Normal
-    }
 }
 
 impl TryFrom<u32> for Difficulty {
@@ -58,19 +53,14 @@ impl TryFrom<u32> for GameMode {
     }
 }
 
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, Default, PartialEq)]
 #[repr(u32)]
 pub enum PlayerMatchup {
+    #[default]
     HumanVsHuman,
     HumanVsCpu,
     CpuVsCpu,
     YoukaiVsYoukai,
-}
-
-impl Default for PlayerMatchup {
-    fn default() -> Self {
-        Self::HumanVsHuman
-    }
 }
 
 impl TryFrom<u32> for PlayerMatchup {

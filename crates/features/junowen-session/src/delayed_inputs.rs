@@ -66,10 +66,7 @@ impl<S: Debug> DelayedInputs<S> {
 
     pub fn recv_init_round(&mut self) -> Result<Option<RoundInitial>, RecvError> {
         let mut local_delay = None;
-        loop {
-            let Some((_, delay)) = self.dequeue_local() else {
-                break;
-            };
+        while let Some((_, delay)) = self.dequeue_local() {
             if let Some(delay) = delay {
                 debug_assert!(self.host);
                 local_delay = Some(delay);

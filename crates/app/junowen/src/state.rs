@@ -15,12 +15,12 @@ use crate::file::Features;
 
 pub enum State {
     Standby,
-    Session(Session),
+    Session(Box<Session>),
 }
 
 impl State {
     fn start_session(&mut self, session: Session) {
-        *self = Self::Session(session);
+        *self = Self::Session(Box::new(session));
     }
 
     fn end_session(&mut self) {
