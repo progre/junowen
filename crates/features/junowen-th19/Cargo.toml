@@ -1,0 +1,20 @@
+[package]
+name = "junowen-th19"
+edition = "2024"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+derivative = "2.2.0"
+derive-new.workspace = true
+flagset = "0.4.6"
+getset.workspace = true
+hex-literal = "0.4.1"
+num_enum = "0.7.3"
+serde.workspace = true
+sha3 = "0.10.8"
+thiserror.workspace = true
+tracing.workspace = true
+windows.workspace = true

@@ -4,7 +4,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use junowen_lib::{
+use junowen_th19::{
     hook_utils::WELL_KNOWN_VERSION_HASHES,
     structs::{app::ScreenId, input_devices::InputDevices},
     FnOfHookAssembly, Th19,

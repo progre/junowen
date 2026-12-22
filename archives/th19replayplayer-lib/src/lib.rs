@@ -2,7 +2,7 @@ use std::io::{BufRead, Write};
 
 use anyhow::Result;
 use bytes::{Buf, BufMut, BytesMut};
-use junowen_lib::{
+use junowen_th19::{
     structs::{
         selection::{Difficulty, PlayerMatchup},
         settings::GameSettings,

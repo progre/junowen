@@ -9,5 +9,5 @@ license.workspace = true
 anyhow.workspace = true
 bytes = "1.5.0"
 interprocess = "1.2.1"
-junowen-lib.workspace = true
+junowen-th19.workspace = true
 windows = "0.51.1"

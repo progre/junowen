@@ -1,6 +1,6 @@
 use std::{f32::consts::PI, ffi::c_void, mem::size_of};
 
-use junowen_lib::{Fn0a9000, Th19};
+use junowen_th19::{Fn0a9000, Th19};
 use windows::Win32::{
     Foundation::HINSTANCE,
     Graphics::Direct3D9::{D3DFVF_DIFFUSE, D3DFVF_XYZRHW, D3DPT_TRIANGLEFAN},

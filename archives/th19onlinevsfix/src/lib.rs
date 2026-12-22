@@ -1,4 +1,4 @@
-use junowen_lib::{
+use junowen_th19::{
     hook_utils::WELL_KNOWN_VERSION_HASHES, th19_helpers::reset_cursors, FnOfHookAssembly, Th19,
 };
 use windows::Win32::{
