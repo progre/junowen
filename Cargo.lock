@@ -2024,6 +2024,7 @@ dependencies = [
  "junowen-connection",
  "junowen-direct3d",
  "junowen-lobby",
+ "junowen-session",
  "junowen-th19",
  "reqwest",
  "rmp-serde",
@@ -2118,6 +2119,18 @@ dependencies = [
  "tracing-subscriber",
  "urlencoding",
  "uuid",
+]
+
+[[package]]
+name = "junowen-session"
+version = "1.2.0"
+dependencies = [
+ "anyhow",
+ "derive-new",
+ "getset",
+ "rmp-serde",
+ "serde",
+ "tracing",
 ]
 
 [[package]]

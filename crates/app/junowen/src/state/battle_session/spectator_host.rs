@@ -8,10 +8,8 @@ use tracing::info;
 
 use crate::{
     session::{
-        RoundInitial,
-        battle::BattleSession,
-        spectator::{GameInitial, PlayerGameInitial, SpectatorInitial},
-        spectator_host::SpectatorHostSession,
+        BattleSession, GameInitial, PlayerGameInitial, RoundInitial, SpectatorHostSession,
+        SpectatorInitial,
     },
     signaling::waiting_for_match::WaitingForSpectator,
 };

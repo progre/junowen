@@ -1,7 +1,7 @@
 use junowen_th19::{Th19, structs::app::MainMenu};
 use tokio::sync::mpsc::error::TryRecvError;
 
-use crate::session::spectator_host::SpectatorHostSession;
+use crate::session::SpectatorHostSession;
 
 use super::{
     waiting_for_pure_p2p_spectator::WaitingForPureP2pSpectator,

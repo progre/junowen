@@ -3,7 +3,7 @@ use std::sync::mpsc::RecvError;
 use anyhow::Result;
 use junowen_th19::{Th19, structs::input_devices::InputValue};
 
-use crate::{helper::inputed_number, session::battle::BattleSession};
+use crate::{helper::inputed_number, session::BattleSession};
 
 use super::{spectator_host::SpectatorHostState, utils::init_round};
 

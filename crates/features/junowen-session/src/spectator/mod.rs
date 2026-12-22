@@ -1,121 +1,62 @@
-use std::{
-    collections::VecDeque,
-    sync::mpsc::{RecvError, TryRecvError},
-};
+use std::{fmt::Debug, sync::mpsc::RecvError};
 
-use anyhow::Result;
-use derive_new::new;
 use getset::{CopyGetters, Getters, Setters};
-use junowen_connection::{DataChannel, PeerConnection};
-use junowen_th19::structs::settings::GameSettings;
-use serde::{Deserialize, Serialize};
+use serde::{Serialize, de::DeserializeOwned};
 use tracing::{error, info, warn};
 
-use super::{session_message::RoundInitial, to_channel};
+use crate::{
+    message_channel::{MessageChannel, into_message_mpsc},
+    session_message::RoundInitial,
+};
 
-#[derive(new, Clone, Debug, Deserialize, Getters, Serialize)]
-pub struct SpectatorInitial {
-    #[get = "pub"]
-    p1_name: String,
-    #[get = "pub"]
-    p2_name: String,
-    #[get = "pub"]
-    game_settings: GameSettings,
-}
+use self::inbox::Inbox;
 
-#[derive(new, Clone, Copy, Debug, Deserialize, CopyGetters, PartialEq, Serialize)]
-pub struct PlayerGameInitial {
-    #[get_copy = "pub"]
-    character: u8,
-    #[get_copy = "pub"]
-    card: u8,
-}
+mod inbox;
+mod message;
 
-/// 試合開始時の状態。観戦者はこれに合わせてキャラクターとカードを決定する
-#[derive(new, Clone, Debug, Deserialize, CopyGetters, Getters, Serialize)]
-pub struct GameInitial {
-    #[get_copy = "pub"]
-    difficulty: u8,
-    #[get_copy = "pub"]
-    p1: PlayerGameInitial,
-    #[get_copy = "pub"]
-    p2: PlayerGameInitial,
-    #[get = "pub"]
-    round_initial: RoundInitial,
-}
-
-#[derive(Debug, Deserialize, Serialize)]
-pub enum SpectatorSessionMessage {
-    InitSpectator(SpectatorInitial),
-    InitGame(GameInitial),
-    InitRound(RoundInitial),
-    Inputs(u16, u16),
-}
+pub use message::{GameInitial, PlayerGameInitial, SpectatorInitial, SpectatorSessionMessage};
 
 #[derive(CopyGetters, Getters, Setters)]
-pub struct SpectatorSession {
-    _conn: PeerConnection,
-    hook_incoming_rx: std::sync::mpsc::Receiver<SpectatorSessionMessage>,
-    /// 受信済みで未処理のメッセージ。試合開始がホストより遅れた分を把握するために使う
-    buffer: VecDeque<SpectatorSessionMessage>,
-    disconnected: bool,
-    spectator_initial: Option<SpectatorInitial>,
+pub struct SpectatorSession<C, S> {
+    _conn: C,
+    inbox: Inbox<S>,
+    spectator_initial: Option<SpectatorInitial<S>>,
     round_initial: Option<RoundInitial>,
 }
 
-impl SpectatorSession {
-    pub fn new(conn: PeerConnection, data_channel: DataChannel) -> Self {
-        let (_hook_outgoing_tx, hook_incoming_rx) =
-            to_channel(data_channel, |input| rmp_serde::from_slice(input));
+impl<C, S> SpectatorSession<C, S>
+where
+    S: Debug + Serialize + DeserializeOwned + Send + 'static,
+{
+    pub fn new(conn: C, channel: impl MessageChannel) -> Self {
+        let (_hook_outgoing_tx, hook_incoming_rx) = into_message_mpsc(channel);
         Self {
             _conn: conn,
-            hook_incoming_rx,
-            buffer: VecDeque::new(),
-            disconnected: false,
+            inbox: Inbox::new(hook_incoming_rx),
             spectator_initial: None,
             round_initial: None,
         }
     }
 
-    pub fn spectator_initial(&self) -> Option<&SpectatorInitial> {
+    pub fn spectator_initial(&self) -> Option<&SpectatorInitial<S>> {
         self.spectator_initial.as_ref()
-    }
-
-    fn fill_buffer(&mut self) {
-        loop {
-            match self.hook_incoming_rx.try_recv() {
-                Ok(msg) => self.buffer.push_back(msg),
-                Err(TryRecvError::Empty) => return,
-                Err(TryRecvError::Disconnected) => {
-                    self.disconnected = true;
-                    return;
-                }
-            }
-        }
-    }
-
-    fn next_message(&mut self) -> Result<SpectatorSessionMessage, RecvError> {
-        if let Some(msg) = self.buffer.pop_front() {
-            return Ok(msg);
-        }
-        self.hook_incoming_rx.recv()
     }
 
     /// 受信済みで未処理のメッセージ数を返す
     ///
     /// 呼び出し時点で受信できるメッセージをすべてバッファへ取り込む
     pub fn poll_buffered_len(&mut self) -> usize {
-        self.fill_buffer();
-        self.buffer.len()
+        self.inbox.fill_buffer();
+        self.inbox.len()
     }
 
     /// ホスト側の準備が整うまで待つ必要があるため、ブロックせずに受信を試みる
     ///
     /// 受信できた場合は `true` を返す
     pub fn try_recv_init_spectator(&mut self) -> Result<bool, RecvError> {
-        self.fill_buffer();
-        let Some(msg) = self.buffer.pop_front() else {
-            return if self.disconnected {
+        self.inbox.fill_buffer();
+        let Some(msg) = self.inbox.pop_front() else {
+            return if self.inbox.disconnected() {
                 Err(RecvError)
             } else {
                 Ok(false)
@@ -139,7 +80,7 @@ impl SpectatorSession {
     /// 試合中に受け取った `InitGame` はバッファの先頭に戻しておき、次の試合の待機状態で受け取る
     pub fn has_next_game_initial(&self) -> bool {
         matches!(
-            self.buffer.front(),
+            self.inbox.front(),
             Some(SpectatorSessionMessage::InitGame(_))
         )
     }
@@ -153,8 +94,8 @@ impl SpectatorSession {
     ///
     /// 観戦者の試合がホストより早く終わった場合などに残った入力は読み捨てる
     pub fn try_recv_init_game(&mut self) -> Result<Option<GameInitial>, RecvError> {
-        self.fill_buffer();
-        while let Some(msg) = self.buffer.pop_front() {
+        self.inbox.fill_buffer();
+        while let Some(msg) = self.inbox.pop_front() {
             match msg {
                 SpectatorSessionMessage::InitGame(init) => return Ok(Some(init)),
                 SpectatorSessionMessage::InitSpectator(init) => {
@@ -164,7 +105,7 @@ impl SpectatorSession {
                 msg => warn!("discard message: {:?}", msg),
             }
         }
-        if self.disconnected {
+        if self.inbox.disconnected() {
             return Err(RecvError);
         }
         Ok(None)
@@ -176,14 +117,14 @@ impl SpectatorSession {
             return Ok(Some(round_initial));
         }
         loop {
-            match self.next_message()? {
+            match self.inbox.next_message()? {
                 SpectatorSessionMessage::InitSpectator(init) => {
                     error!("unexpected init spectator message: {:?}", init);
                     return Err(RecvError);
                 }
                 msg @ SpectatorSessionMessage::InitGame(_) => {
                     warn!("next game started during round over");
-                    self.buffer.push_front(msg);
+                    self.inbox.push_front(msg);
                     return Ok(None);
                 }
                 SpectatorSessionMessage::InitRound(round_initial) => {
@@ -198,14 +139,14 @@ impl SpectatorSession {
         if self.round_initial.is_some() {
             return Ok((0, 0));
         }
-        match self.next_message()? {
+        match self.inbox.next_message()? {
             SpectatorSessionMessage::InitSpectator(init) => {
                 error!("unexpected init spectator message: {:?}", init);
                 Err(RecvError)
             }
             msg @ SpectatorSessionMessage::InitGame(_) => {
                 warn!("next game started during game");
-                self.buffer.push_front(msg);
+                self.inbox.push_front(msg);
                 Ok((0, 0))
             }
             SpectatorSessionMessage::InitRound(round_initial) => {
@@ -217,7 +158,7 @@ impl SpectatorSession {
     }
 }
 
-impl Drop for SpectatorSession {
+impl<C, S> Drop for SpectatorSession<C, S> {
     fn drop(&mut self) {
         info!("spectator session guest closed");
     }

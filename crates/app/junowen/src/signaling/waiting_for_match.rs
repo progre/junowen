@@ -6,7 +6,7 @@ mod waiting_in_room;
 use derive_new::new;
 use tokio::sync::mpsc;
 
-use crate::session::{battle::BattleSession, spectator::SpectatorSession};
+use crate::session::{BattleSession, SpectatorSession};
 
 pub use waiting_for_pure_p2p_spectator::WaitingForPureP2pSpectator;
 pub use waiting_for_spectator::WaitingForSpectator;

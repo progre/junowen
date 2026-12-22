@@ -1,5 +1,6 @@
 use std::{
     collections::LinkedList,
+    fmt::Debug,
     sync::mpsc::{self, RecvError},
 };
 
@@ -7,23 +8,23 @@ use anyhow::Result;
 use getset::CopyGetters;
 use tracing::{debug, trace};
 
-use super::session_message::{MatchInitial, RoundInitial, SessionMessage};
+use crate::session_message::{MatchInitial, RoundInitial, SessionMessage};
 
 #[derive(CopyGetters)]
-pub struct DelayedInputs {
+pub struct DelayedInputs<S> {
     host: bool,
-    local: LinkedList<SessionMessage>,
-    remote_sender: mpsc::Sender<SessionMessage>,
-    remote_receiver: mpsc::Receiver<SessionMessage>,
+    local: LinkedList<SessionMessage<S>>,
+    remote_sender: mpsc::Sender<SessionMessage<S>>,
+    remote_receiver: mpsc::Receiver<SessionMessage<S>>,
     remote_round_initial: Option<Option<RoundInitial>>,
     #[getset(get_copy = "pub")]
     delay: u8,
 }
 
-impl DelayedInputs {
+impl<S: Debug> DelayedInputs<S> {
     pub fn new(
-        remote_sender: mpsc::Sender<SessionMessage>,
-        remote_receiver: mpsc::Receiver<SessionMessage>,
+        remote_sender: mpsc::Sender<SessionMessage<S>>,
+        remote_receiver: mpsc::Receiver<SessionMessage<S>>,
         host: bool,
     ) -> Self {
         Self {
@@ -47,11 +48,11 @@ impl DelayedInputs {
         current_delay as i8 - (self.delay as i8)
     }
 
-    pub fn send_init_match(&mut self, init: (String, Option<MatchInitial>)) {
+    pub fn send_init_match(&mut self, init: (String, Option<MatchInitial<S>>)) {
         let _ = self.remote_sender.send(SessionMessage::InitMatch(init));
     }
 
-    pub fn recv_init_match(&mut self) -> Result<(String, Option<MatchInitial>), RecvError> {
+    pub fn recv_init_match(&mut self) -> Result<(String, Option<MatchInitial<S>>), RecvError> {
         let msg = self.remote_receiver.recv()?;
         let SessionMessage::InitMatch(init) = msg else {
             panic!("unexpected message: {:?}", msg);

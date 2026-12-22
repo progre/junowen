@@ -12,7 +12,7 @@ use tracing::trace;
 
 use crate::{
     helper::{inputed_number, pushed_f1},
-    session::{MatchInitial, battle::BattleSession},
+    session::{BattleSession, MatchInitial},
 };
 
 use super::{spectator_host::SpectatorHostState, utils::init_round};

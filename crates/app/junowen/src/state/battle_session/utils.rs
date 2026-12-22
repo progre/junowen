@@ -3,7 +3,7 @@ use std::sync::mpsc::RecvError;
 use anyhow::Result;
 use junowen_th19::Th19;
 
-use crate::session::{RoundInitial, battle::BattleSession};
+use crate::session::{BattleSession, RoundInitial};
 
 pub fn init_round(th19: &mut Th19, battle_session: &mut BattleSession) -> Result<(), RecvError> {
     if battle_session.host() {

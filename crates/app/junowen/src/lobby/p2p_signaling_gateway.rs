@@ -9,7 +9,7 @@ use junowen_lobby::{P2pRole, P2pSignaling};
 use tokio::sync::mpsc;
 
 use crate::{
-    session::{battle::BattleSession, spectator::SpectatorSession},
+    session::{BattleSession, SpectatorSession},
     signaling::{
         Signaling,
         waiting_for_match::{

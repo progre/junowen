@@ -14,7 +14,7 @@ use junowen_th19::{
 };
 
 use crate::{
-    file::Features, session::battle::BattleSession as BattleSessionProps,
+    file::Features, session::BattleSession as BattleSessionProps,
     signaling::waiting_for_match::WaitingForSpectator,
 };
 

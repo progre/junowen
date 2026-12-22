@@ -1,0 +1,17 @@
+[package]
+name = "junowen-session"
+edition = "2024"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+derive-new.workspace = true
+getset.workspace = true
+rmp-serde.workspace = true
+serde.workspace = true
+tracing.workspace = true
+
+[lints.clippy]
+self_named_module_files = "warn"

@@ -2,10 +2,10 @@ use std::time::{Duration, Instant};
 
 use anyhow::Error;
 use getset::Getters;
-use junowen_connection::{DataChannel, PeerConnection, signaling::socket::SignalingSocket};
+use junowen_connection::{PeerConnection, signaling::socket::SignalingSocket};
 use tokio::{
     sync::{
-        mpsc::{self},
+        mpsc,
         oneshot::{self, error::TryRecvError},
         watch,
     },
@@ -16,9 +16,7 @@ use tracing::{Instrument, debug, debug_span, info};
 
 use crate::{
     TOKIO_RUNTIME,
-    session::{
-        battle::BattleSession, spectator::SpectatorSession, spectator_host::SpectatorHostSession,
-    },
+    session::{BattleSession, MessageChannelGateway, SpectatorHostSession, SpectatorSession},
     signaling::waiting_for_match::{
         WaitingForPureP2pSpectator, WaitingForSpectator,
         socket::{
@@ -60,7 +58,7 @@ where
         create_socket: impl FnOnce(String, &str, watch::Receiver<bool>) -> T + Send + 'static,
         create_session: fn(
             conn: PeerConnection,
-            data_channel: DataChannel,
+            data_channel: MessageChannelGateway,
             host: bool,
             socket: T,
         ) -> TSession,
@@ -97,7 +95,7 @@ where
                     }
                 };
                 info!("Signaling succeeded");
-                let session = create_session(conn, dc, host, socket);
+                let session = create_session(conn, MessageChannelGateway(dc), host, socket);
                 session_tx.send(session).map_err(|_| ()).unwrap();
             })
         };

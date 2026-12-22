@@ -13,7 +13,7 @@ use junowen_th19::{Th19, structs::app::MainMenu};
 use tokio::sync::mpsc;
 use tracing::info;
 
-use crate::{session::spectator_host::SpectatorHostSession, signaling::Signaling};
+use crate::{session::SpectatorHostSession, signaling::Signaling};
 
 fn try_start_signaling(th19: &Th19) -> Option<WaitingForPureP2pSpectator> {
     let Ok(ok) = get_clipboard_string() else {

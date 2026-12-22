@@ -1,9 +1,8 @@
-use junowen_th19::structs::settings::GameSettings;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
-pub struct MatchInitial {
-    pub game_settings: GameSettings,
+pub struct MatchInitial<S> {
+    pub game_settings: S,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -16,8 +15,8 @@ pub struct RoundInitial {
 
 /** input 以外はホストのみ発行できる */
 #[derive(Debug, Deserialize, Serialize)]
-pub enum SessionMessage {
-    InitMatch((String, Option<MatchInitial>)),
+pub enum SessionMessage<S> {
+    InitMatch((String, Option<MatchInitial<S>>)),
     InitRound(Option<RoundInitial>),
     Delay(u8),
     Input(u16),

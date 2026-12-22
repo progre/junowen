@@ -11,7 +11,7 @@ use junowen_th19::{
 };
 use tracing::{trace, warn};
 
-use crate::session::spectator::{GameInitial, SpectatorSession};
+use crate::session::{GameInitial, SpectatorSession};
 
 fn clear_player_inputs(th19: &mut Th19) {
     let input_devices = th19.input_devices_mut();

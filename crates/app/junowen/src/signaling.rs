@@ -3,7 +3,7 @@ pub mod waiting_for_match;
 use anyhow::Error;
 use getset::{CopyGetters, Getters, MutGetters};
 use junowen_connection::{
-    DataChannel, PeerConnection,
+    PeerConnection,
     signaling::{
         CompressedSdp,
         socket::{
@@ -15,7 +15,7 @@ use junowen_connection::{
 use tokio::sync::{mpsc, oneshot};
 use tracing::info;
 
-use crate::TOKIO_RUNTIME;
+use crate::{TOKIO_RUNTIME, session::MessageChannelGateway};
 
 #[derive(CopyGetters, Getters, MutGetters)]
 pub struct Signaling {
@@ -38,7 +38,7 @@ pub struct Signaling {
 impl Signaling {
     pub fn new<T>(
         session_tx: mpsc::Sender<T>,
-        create_session: fn(PeerConnection, DataChannel) -> T,
+        create_session: fn(PeerConnection, MessageChannelGateway) -> T,
         protocol: &'static str,
     ) -> Self
     where
@@ -60,7 +60,8 @@ impl Signaling {
                 }
             };
             tracing::trace!("signaling connected");
-            session_tx.send(create_session(conn, dc)).await.unwrap();
+            let session = create_session(conn, MessageChannelGateway(dc));
+            session_tx.send(session).await.unwrap();
             connected_tx.send(()).unwrap();
         });
         Self {

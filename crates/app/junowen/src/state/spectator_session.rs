@@ -18,10 +18,7 @@ use tracing::warn;
 use crate::{
     helper::pushed_escape,
     present_skipper::PresentSkipper,
-    session::{
-        RoundInitial,
-        spectator::{GameInitial, SpectatorSession as SpectatorSessionProps},
-    },
+    session::{GameInitial, RoundInitial, SpectatorSession as SpectatorSessionProps},
 };
 
 use super::prepare::Prepare;

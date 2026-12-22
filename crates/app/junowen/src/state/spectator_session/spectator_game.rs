@@ -3,7 +3,7 @@ use std::sync::mpsc::RecvError;
 use anyhow::Result;
 use junowen_th19::{Th19, structs::input_devices::InputValue};
 
-use crate::{present_skipper::PresentSkipper, session::spectator::SpectatorSession};
+use crate::{present_skipper::PresentSkipper, session::SpectatorSession};
 
 use super::set_rand_seeds;
 
