@@ -1,12 +1,10 @@
+mod update;
+
 use anyhow::{bail, Result};
 use junowen_lib::signaling_server::{
-    custom::{
-        PostSharedRoomKeepRequestBody, PostSharedRoomKeepResponse, PutSharedRoomResponse,
-        PutSharedRoomResponseConflictBody,
-    },
+    custom::{PutSharedRoomResponse, PutSharedRoomResponseConflictBody},
     room::{
-        DeleteRoomRequestBody, DeleteRoomResponse, PostRoomJoinRequestBody, PostRoomJoinResponse,
-        PostRoomKeepResponse, PutRoomRequestBody, PutRoomResponseAnswerBody,
+        DeleteRoomRequestBody, DeleteRoomResponse, PutRoomRequestBody, PutRoomResponseAnswerBody,
         PutRoomResponseWaitingBody,
     },
 };
@@ -22,6 +20,8 @@ use crate::{
     database::{PutError, SharedRoom, SharedRoomOpponentAnswer, SharedRoomTables},
     routes::room_utils::{now_sec, ttl_sec, RETRY_AFTER_INTERVAL_SEC},
 };
+
+use self::update::{post_room_join, post_room_keep};
 
 use super::{
     room_utils::{decode_room_name, from_post_room_keep_response, from_put_room_response},
@@ -97,31 +97,6 @@ async fn put_room(
     )
 }
 
-async fn post_room_keep(
-    db: &impl SharedRoomTables,
-    name: &str,
-    body: PostSharedRoomKeepRequestBody,
-) -> Result<PostSharedRoomKeepResponse> {
-    let key = body.into_key();
-    if Uuid::parse_str(&key).is_err() {
-        return Ok(PostRoomKeepResponse::BadRequest);
-    }
-    if !db
-        .keep_room(name.to_owned(), key, ttl_sec(now_sec()))
-        .await?
-    {
-        return Ok(PostRoomKeepResponse::BadRequest);
-    }
-    Ok(
-        if let Some(answer) = find_guest(db, name.to_owned()).await? {
-            PostRoomKeepResponse::Ok(PutRoomResponseAnswerBody::new(answer.into_sdp()))
-        } else {
-            let retry_after = RETRY_AFTER_INTERVAL_SEC;
-            PostRoomKeepResponse::NoContent { retry_after }
-        },
-    )
-}
-
 async fn delete_room(
     db: &impl SharedRoomTables,
     name: &str,
@@ -136,23 +111,6 @@ async fn delete_room(
         db.remove_room_opponent_answer(name.to_owned()).await?;
         info!("[Shared Room] Removed: {}", name);
         Ok(DeleteRoomResponse::NoContent)
-    }
-}
-
-async fn post_room_join(
-    db: &impl SharedRoomTables,
-    name: &str,
-    body: PostRoomJoinRequestBody,
-) -> Result<PostRoomJoinResponse> {
-    let answer =
-        SharedRoomOpponentAnswer::new(name.to_owned(), body.into_answer(), ttl_sec(now_sec()));
-    match db.put_room_opponent_answer(answer).await {
-        Ok(()) => {
-            info!("[Shared Room] Answered: {}", name);
-            Ok(PostRoomJoinResponse::Ok)
-        }
-        Err(PutError::Conflict) => Ok(PostRoomJoinResponse::Conflict),
-        Err(PutError::Unknown(err)) => Err(err),
     }
 }
 
