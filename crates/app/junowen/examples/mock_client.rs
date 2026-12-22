@@ -32,15 +32,13 @@ use std::{
 use anyhow::{Result, bail};
 use bytes::Bytes;
 use clipboard_win::{get_clipboard_string, seq_num, set_clipboard_string};
-use junowen_lib::{
-    connection::{
-        BATTLE_PROTOCOL, DataChannel, PeerConnection, SPECTATOR_PROTOCOL,
-        signaling::{
-            CompressedSdp, SignalingCodeType, parse_signaling_code, socket::DEFAULT_STUN_SERVER_URL,
-        },
+use junowen_connection::{
+    BATTLE_PROTOCOL, DataChannel, PeerConnection, SPECTATOR_PROTOCOL,
+    signaling::{
+        CompressedSdp, SignalingCodeType, parse_signaling_code, socket::DEFAULT_STUN_SERVER_URL,
     },
-    structs::settings::GameSettings,
 };
+use junowen_th19::structs::settings::GameSettings;
 use serde::Serialize;
 use tracing_subscriber::EnvFilter;
 
