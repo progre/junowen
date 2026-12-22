@@ -1,12 +1,10 @@
+mod delete;
 mod update;
 
 use anyhow::{bail, Result};
 use junowen_connection::signaling_server::{
     custom::{PutSharedRoomResponse, PutSharedRoomResponseConflictBody},
-    room::{
-        DeleteRoomRequestBody, DeleteRoomResponse, PutRoomRequestBody, PutRoomResponseAnswerBody,
-        PutRoomResponseWaitingBody,
-    },
+    room::{PutRoomRequestBody, PutRoomResponseAnswerBody, PutRoomResponseWaitingBody},
 };
 use lambda_http::{
     http::{Method, StatusCode},
@@ -21,7 +19,10 @@ use crate::{
     routes::room_utils::{now_sec, ttl_sec, RETRY_AFTER_INTERVAL_SEC},
 };
 
-use self::update::{post_room_join, post_room_keep};
+use self::{
+    delete::delete_room,
+    update::{post_room_join, post_room_keep},
+};
 
 use super::{
     room_utils::{decode_room_name, from_post_room_keep_response, from_put_room_response},
@@ -95,23 +96,6 @@ async fn put_room(
             PutSharedRoomResponse::created_with_key(RETRY_AFTER_INTERVAL_SEC, body)
         },
     )
-}
-
-async fn delete_room(
-    db: &impl SharedRoomTables,
-    name: &str,
-    body: DeleteRoomRequestBody,
-) -> Result<DeleteRoomResponse> {
-    if !db
-        .remove_room(name.to_owned(), Some(body.into_key()))
-        .await?
-    {
-        Ok(DeleteRoomResponse::BadRequest)
-    } else {
-        db.remove_room_opponent_answer(name.to_owned()).await?;
-        info!("[Shared Room] Removed: {}", name);
-        Ok(DeleteRoomResponse::NoContent)
-    }
 }
 
 pub async fn route(
