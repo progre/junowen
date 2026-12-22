@@ -4,7 +4,7 @@ mod settings_editor;
 
 use std::path::Path;
 
-use junowen_lib::{
+use junowen_th19::{
     hook_utils::WELL_KNOWN_VERSION_HASHES, structs::settings::GameSettings, Fn002530, Fn009fa0,
     Fn012480, Th19,
 };

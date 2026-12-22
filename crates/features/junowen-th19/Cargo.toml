@@ -1,5 +1,5 @@
 [package]
-name = "junowen-lib"
+name = "junowen-th19"
 edition = "2024"
 version.workspace = true
 authors.workspace = true

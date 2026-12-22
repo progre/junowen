@@ -11,7 +11,7 @@ name = "th19_savesettingsseparately"
 
 [dependencies]
 anyhow.workspace = true
-junowen-lib.workspace = true
+junowen-th19.workspace = true
 windows = { version = "0.51.1", features = [
   "Win32_Foundation",
   "Win32_Graphics_Direct3D9",

@@ -1,7 +1,7 @@
 use std::env::current_exe;
 
 use anyhow::Result;
-use junowen_lib::hook_utils::do_dll_injection;
+use junowen_th19::hook_utils::do_dll_injection;
 
 fn main() -> Result<()> {
     let dll_path = current_exe()?

@@ -13,7 +13,7 @@ mod title_menu_modifier;
 use std::ffi::c_void;
 
 use getset::{Getters, MutGetters};
-use junowen_lib::{Th19, structs::input_devices::InputValue};
+use junowen_th19::{Th19, structs::input_devices::InputValue};
 
 use crate::{
     file::SettingsRepo,

@@ -3,7 +3,7 @@ use std::sync::mpsc::RecvError;
 use anyhow::Result;
 use derive_new::new;
 use getset::{Getters, MutGetters};
-use junowen_lib::{
+use junowen_th19::{
     Th19,
     structs::app::{MainMenu, ScreenId},
     th19_helpers::reset_cursors,

@@ -1,7 +1,7 @@
 use std::{ffi::c_void, num::NonZeroU8};
 
 use getset::Setters;
-use junowen_lib::Th19;
+use junowen_th19::Th19;
 use windows::Win32::UI::Input::KeyboardAndMouse::{MAPVK_VK_TO_VSC, MapVirtualKeyW, ToUnicode};
 
 use crate::lobby::helper::render_label_value;

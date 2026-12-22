@@ -1,6 +1,6 @@
 use std::ffi::c_void;
 
-use junowen_lib::{Th19, structs::others::RenderingText};
+use junowen_th19::{Th19, structs::others::RenderingText};
 
 use super::overlay::OverlayText;
 

@@ -6,7 +6,7 @@ use std::{
 
 use anyhow::Result;
 use interprocess::os::windows::named_pipe::ByteWriterPipeStream;
-use junowen_lib::hook_utils::do_dll_injection;
+use junowen_th19::hook_utils::do_dll_injection;
 
 fn main() -> Result<()> {
     let name = OsStr::new("th19netdelayemulate");

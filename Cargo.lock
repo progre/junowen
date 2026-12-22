@@ -2023,7 +2023,7 @@ dependencies = [
  "getset",
  "junowen-connection",
  "junowen-direct3d",
- "junowen-lib",
+ "junowen-th19",
  "reqwest",
  "rmp-serde",
  "rust-i18n",
@@ -2077,24 +2077,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "junowen-lib"
-version = "1.2.0"
-dependencies = [
- "anyhow",
- "derivative",
- "derive-new",
- "flagset",
- "getset",
- "hex-literal",
- "num_enum",
- "serde",
- "sha3",
- "thiserror 2.0.11",
- "tracing",
- "windows 0.59.0",
-]
-
-[[package]]
 name = "junowen-server"
 version = "0.9.0"
 dependencies = [
@@ -2124,6 +2106,24 @@ dependencies = [
  "tracing-subscriber",
  "urlencoding",
  "uuid",
+]
+
+[[package]]
+name = "junowen-th19"
+version = "1.2.0"
+dependencies = [
+ "anyhow",
+ "derivative",
+ "derive-new",
+ "flagset",
+ "getset",
+ "hex-literal",
+ "num_enum",
+ "serde",
+ "sha3",
+ "thiserror 2.0.11",
+ "tracing",
+ "windows 0.59.0",
 ]
 
 [[package]]
@@ -3674,7 +3674,7 @@ name = "th19loader"
 version = "1.2.0"
 dependencies = [
  "anyhow",
- "junowen-lib",
+ "junowen-th19",
  "static_vcruntime",
  "windows 0.59.0",
  "winres",
@@ -3687,7 +3687,7 @@ dependencies = [
  "anyhow",
  "bytes",
  "interprocess",
- "junowen-lib",
+ "junowen-th19",
  "windows 0.51.1",
 ]
 
@@ -3696,7 +3696,7 @@ name = "th19onlinevsfix"
 version = "1.2.0"
 dependencies = [
  "anyhow",
- "junowen-lib",
+ "junowen-th19",
  "windows 0.51.1",
 ]
 
@@ -3705,7 +3705,7 @@ name = "th19padlight"
 version = "1.2.0"
 dependencies = [
  "anyhow",
- "junowen-lib",
+ "junowen-th19",
  "windows 0.59.0",
 ]
 
@@ -3716,7 +3716,7 @@ dependencies = [
  "anyhow",
  "bytes",
  "interprocess",
- "junowen-lib",
+ "junowen-th19",
  "th19replayplayer-lib",
  "windows 0.51.1",
 ]
@@ -3728,7 +3728,7 @@ dependencies = [
  "anyhow",
  "bytes",
  "interprocess",
- "junowen-lib",
+ "junowen-th19",
  "windows 0.51.1",
 ]
 
@@ -3739,7 +3739,7 @@ dependencies = [
  "anyhow",
  "bytes",
  "chrono",
- "junowen-lib",
+ "junowen-th19",
  "th19replayplayer-lib",
  "windows 0.51.1",
 ]
@@ -3749,7 +3749,7 @@ name = "th19savesettingsseparately"
 version = "1.2.0"
 dependencies = [
  "anyhow",
- "junowen-lib",
+ "junowen-th19",
  "windows 0.51.1",
 ]
 
@@ -3758,7 +3758,7 @@ name = "th19seed"
 version = "1.2.0"
 dependencies = [
  "anyhow",
- "junowen-lib",
+ "junowen-th19",
 ]
 
 [[package]]

@@ -1,7 +1,7 @@
 use std::ffi::c_void;
 
 use junowen_direct3d::Direct3DDeviceEventListener;
-use junowen_lib::{
+use junowen_th19::{
     Th19, Th19EventListener,
     structs::{app::ScreenId, others::RenderingText},
 };

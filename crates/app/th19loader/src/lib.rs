@@ -1,6 +1,6 @@
 use std::{env::current_dir, mem::transmute, ptr::null_mut};
 
-use junowen_lib::hook_utils::{calc_th19_hash, show_warn_dialog};
+use junowen_th19::hook_utils::{calc_th19_hash, show_warn_dialog};
 
 use windows::{
     Win32::{

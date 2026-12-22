@@ -1,7 +1,7 @@
 use std::sync::mpsc::RecvError;
 
 use anyhow::Result;
-use junowen_lib::Th19;
+use junowen_th19::Th19;
 
 use crate::session::{RoundInitial, battle::BattleSession};
 

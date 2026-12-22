@@ -5,7 +5,7 @@ use junowen_connection::{
     BATTLE_PROTOCOL,
     signaling::{SignalingCodeType, socket::async_read_write_socket::SignalingServerMessage},
 };
-use junowen_lib::{Th19, structs::input_devices::InputValue};
+use junowen_th19::{Th19, structs::input_devices::InputValue};
 use rust_i18n::t;
 use tokio::sync::mpsc;
 

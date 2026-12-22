@@ -1,6 +1,6 @@
 use anyhow::Result;
 use getset::Getters;
-use junowen_lib::{
+use junowen_th19::{
     Th19,
     structs::{app::MainMenu, selection::Player},
 };

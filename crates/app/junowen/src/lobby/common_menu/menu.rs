@@ -1,7 +1,7 @@
 use std::ffi::c_void;
 
 use getset::{CopyGetters, Getters, MutGetters, Setters};
-use junowen_lib::Th19;
+use junowen_th19::Th19;
 
 use crate::lobby::helper::render_menu_item;
 

@@ -1,6 +1,6 @@
 use derive_new::new;
 use getset::{CopyGetters, Getters, MutGetters, Setters};
-use junowen_lib::{
+use junowen_th19::{
     Th19,
     structs::app::{MainMenu, ScreenId},
     structs::selection::PlayerMatchup,

@@ -7,7 +7,7 @@ pub mod standby;
 
 use std::ffi::c_void;
 
-use junowen_lib::{Th19, structs::app::MainMenu, structs::others::RenderingText};
+use junowen_th19::{Th19, structs::app::MainMenu, structs::others::RenderingText};
 use tracing::{debug, trace};
 
 use self::session::Session;

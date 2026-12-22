@@ -13,7 +13,7 @@ rust_i18n::i18n!("locales", fallback = "en");
 use std::{cell::OnceCell, mem::take, path::Path, ptr::null_mut, slice, sync::LazyLock};
 
 use junowen_direct3d::CustomDirect3D9;
-use junowen_lib::{
+use junowen_th19::{
     Th19, Th19EventDispatcher,
     hook_utils::{WELL_KNOWN_VERSION_HASHES, calc_th19_hash, show_warn_dialog},
 };

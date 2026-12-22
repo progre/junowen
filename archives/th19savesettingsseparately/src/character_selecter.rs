@@ -1,6 +1,6 @@
 use std::ffi::c_void;
 
-use junowen_lib::th19_helpers::is_network_mode;
+use junowen_th19::th19_helpers::is_network_mode;
 
 use crate::{file::read_from_file, props, state_mut};
 

@@ -1,7 +1,7 @@
 use std::ffi::c_void;
 
 use getset::CopyGetters;
-use junowen_lib::{
+use junowen_th19::{
     Th19,
     structs::app::{MainMenu, ScreenId},
     structs::input_devices::{Input, InputFlags, InputValue},

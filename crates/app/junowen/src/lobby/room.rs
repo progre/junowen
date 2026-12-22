@@ -4,7 +4,7 @@ pub mod tcp_signaling;
 
 use std::{f64::consts::PI, ffi::c_void};
 
-use junowen_lib::{Th19, structs::others::RenderingText};
+use junowen_th19::{Th19, structs::others::RenderingText};
 
 use crate::signaling::waiting_for_match::WaitingInRoom;
 

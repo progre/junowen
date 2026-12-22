@@ -11,5 +11,5 @@ name = "th19_onlinevsfix"
 
 [dependencies]
 anyhow.workspace = true
-junowen-lib.workspace = true
+junowen-th19.workspace = true
 windows = "0.51.1"

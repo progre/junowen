@@ -2,7 +2,7 @@ mod menu;
 
 use std::ffi::c_void;
 
-use junowen_lib::{Th19, structs::input_devices::InputValue};
+use junowen_th19::{Th19, structs::input_devices::InputValue};
 use rust_i18n::t;
 
 use crate::{

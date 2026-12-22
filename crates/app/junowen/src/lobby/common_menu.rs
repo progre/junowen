@@ -1,3 +1,4 @@
+mod action;
 mod menu;
 mod menu_controller;
 mod menu_item;
@@ -5,9 +6,8 @@ mod text_input;
 
 use std::ffi::c_void;
 
-use derive_new::new;
-use getset::{CopyGetters, Getters, MutGetters};
-use junowen_lib::{Th19, structs::input_devices::InputValue};
+use getset::{Getters, MutGetters};
+use junowen_th19::{Th19, structs::input_devices::InputValue};
 
 use self::{
     menu_controller::{
@@ -18,22 +18,7 @@ use self::{
 
 use super::helper::render_title;
 
-pub use {menu::Menu, menu_item::MenuItem};
-
-#[derive(Debug, CopyGetters, new)]
-pub struct Action {
-    #[get_copy = "pub"]
-    id: u8,
-    #[get_copy = "pub"]
-    play_sound: bool,
-    value: Option<String>,
-}
-
-impl Action {
-    pub fn value(&self) -> Option<&str> {
-        self.value.as_deref()
-    }
-}
+pub use {action::Action, menu::Menu, menu_item::MenuItem};
 
 #[derive(Clone, Copy, Debug)]
 pub enum LobbyScene {

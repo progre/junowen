@@ -1,7 +1,7 @@
 use std::{ffi::c_void, sync::mpsc::RecvError};
 
 use anyhow::Result;
-use junowen_lib::{Th19, structs::app::MainMenu, structs::settings::GameSettings};
+use junowen_th19::{Th19, structs::app::MainMenu, structs::settings::GameSettings};
 
 use crate::{
     file::Features,

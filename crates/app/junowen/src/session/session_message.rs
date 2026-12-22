@@ -1,4 +1,4 @@
-use junowen_lib::structs::settings::GameSettings;
+use junowen_th19::structs::settings::GameSettings;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Deserialize, Serialize)]

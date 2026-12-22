@@ -33,7 +33,7 @@ pub fn init_tracing(dir: &str, file_name: &str, ansi: bool) {
     if cfg!(debug_assertions) {
         const DIRECTIVES: &str = concat!(
             env!("CARGO_CRATE_NAME"),
-            "=trace,junowen_connection=trace,junowen_lib=trace"
+            "=trace,junowen_connection=trace,junowen_th19=trace"
         );
         let make_filter = || EnvFilter::new(DIRECTIVES);
         tracing::subscriber::set_global_default(
@@ -47,7 +47,7 @@ pub fn init_tracing(dir: &str, file_name: &str, ansi: bool) {
     } else {
         const DIRECTIVES: &str = concat!(
             env!("CARGO_CRATE_NAME"),
-            "=info,junowen_connection=info,junowen_lib=info"
+            "=info,junowen_connection=info,junowen_th19=info"
         );
         let make_filter = || EnvFilter::new(DIRECTIVES);
         tracing::subscriber::set_global_default(

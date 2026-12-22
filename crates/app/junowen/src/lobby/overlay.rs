@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use junowen_lib::structs::others::WindowInner;
+use junowen_th19::structs::others::WindowInner;
 use windows::Win32::{
     Foundation::{COLORREF, FALSE, RECT, SIZE},
     Graphics::{

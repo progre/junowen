@@ -1,7 +1,7 @@
 use std::sync::mpsc::RecvError;
 
 use anyhow::Result;
-use junowen_lib::{Th19, structs::input_devices::InputValue};
+use junowen_th19::{Th19, structs::input_devices::InputValue};
 
 use crate::{helper::inputed_number, session::battle::BattleSession};
 

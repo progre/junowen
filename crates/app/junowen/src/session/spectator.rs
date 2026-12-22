@@ -7,7 +7,7 @@ use anyhow::Result;
 use derive_new::new;
 use getset::{CopyGetters, Getters, Setters};
 use junowen_connection::{DataChannel, PeerConnection};
-use junowen_lib::structs::settings::GameSettings;
+use junowen_th19::structs::settings::GameSettings;
 use serde::{Deserialize, Serialize};
 use tracing::{error, info, warn};
 

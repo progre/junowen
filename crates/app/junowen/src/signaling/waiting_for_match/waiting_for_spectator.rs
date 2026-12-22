@@ -1,4 +1,4 @@
-use junowen_lib::{Th19, structs::app::MainMenu};
+use junowen_th19::{Th19, structs::app::MainMenu};
 use tokio::sync::mpsc::error::TryRecvError;
 
 use crate::session::spectator_host::SpectatorHostSession;

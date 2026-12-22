@@ -9,7 +9,7 @@ use std::{
 use anyhow::Result;
 use bytes::{Buf, BytesMut};
 use interprocess::os::windows::named_pipe::{ByteReaderPipeStream, PipeListenerOptions, PipeMode};
-use junowen_lib::{
+use junowen_th19::{
     structs::{
         app::{MainMenu, ScreenId},
         input_devices::{InputDevices, InputValue},

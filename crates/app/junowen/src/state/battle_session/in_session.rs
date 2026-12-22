@@ -1,6 +1,6 @@
 use std::{borrow::Cow, ffi::c_void};
 
-use junowen_lib::{Th19, structs::settings::GameSettings};
+use junowen_th19::{Th19, structs::settings::GameSettings};
 
 use crate::{
     signaling::waiting_for_match::{WaitingForPureP2pSpectator, WaitingForSpectator},

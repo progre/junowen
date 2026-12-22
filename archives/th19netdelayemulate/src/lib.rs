@@ -7,7 +7,7 @@ use windows::Win32::{
     System::{Console::AllocConsole, SystemServices::DLL_PROCESS_ATTACH},
 };
 
-use junowen_lib::{FnOfHookAssembly, Th19};
+use junowen_th19::{FnOfHookAssembly, Th19};
 
 static mut PROPS: Option<Props> = None;
 static mut STATE: Option<State> = None;

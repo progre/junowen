@@ -1,6 +1,6 @@
 use std::ffi::c_void;
 
-use junowen_lib::Th19;
+use junowen_th19::Th19;
 
 use crate::state::render_parts::{render_footer, render_names};
 

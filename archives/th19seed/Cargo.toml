@@ -7,4 +7,4 @@ license.workspace = true
 
 [dependencies]
 anyhow.workspace = true
-junowen-lib.workspace = true
+junowen-th19.workspace = true

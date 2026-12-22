@@ -5,7 +5,7 @@ mod spectator_standby;
 use std::{ffi::c_void, sync::mpsc::RecvError};
 
 use anyhow::Result;
-use junowen_lib::{
+use junowen_th19::{
     Th19,
     structs::settings::GameSettings,
     structs::{

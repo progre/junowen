@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 
 use derive_new::new;
-use junowen_lib::Th19;
+use junowen_th19::Th19;
 use serde::Deserialize;
 use tokio::fs::read_to_string;
 use toml_edit::{Formatted, Item, Value};
