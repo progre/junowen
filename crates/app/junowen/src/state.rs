@@ -10,11 +10,8 @@ use std::ffi::c_void;
 use junowen_th19::{Th19, structs::app::MainMenu, structs::others::RenderingText};
 use tracing::{debug, trace};
 
-use self::session::Session;
-use crate::{
-    file::Features,
-    lobby::{Lobby, TitleMenuModifier},
-};
+use self::{session::Session, standby::Standby};
+use crate::file::Features;
 
 pub enum State {
     Standby,
@@ -38,14 +35,13 @@ impl State {
     pub fn update_state(
         &mut self,
         th19: &Th19,
-        lobby: &mut Lobby,
+        standby: &mut Standby,
     ) -> (bool, Option<&'static MainMenu>) {
         match self {
             Self::Standby => {
-                if let Some(session) = standby::update_state(th19, lobby.waiting_for_match_mut()) {
+                if let Some(session) = standby.update_state(th19) {
                     trace!("session received");
                     self.start_session(session);
-                    lobby.clear_input();
                     return (true, None);
                 }
                 (false, None)
@@ -81,15 +77,10 @@ impl State {
         }
     }
 
-    pub fn on_input_menu(
-        &mut self,
-        th19: &mut Th19,
-        title_menu_modifier: &mut TitleMenuModifier,
-        lobby: &mut Lobby,
-    ) {
+    pub fn on_input_menu(&mut self, th19: &mut Th19, standby: &mut Standby) {
         match self {
             Self::Standby => {
-                standby::update_th19_on_input_menu(th19, title_menu_modifier, lobby);
+                standby.update_th19_on_input_menu(th19);
             }
             Self::Session(session) => match session.on_input_menu(th19) {
                 Ok(true) => {}
@@ -111,13 +102,9 @@ impl State {
         }
     }
 
-    pub fn on_before_render_object(
-        &self,
-        title_menu_modifier: &TitleMenuModifier,
-        obj: &c_void,
-    ) -> bool {
+    pub fn on_before_render_object(&self, standby: &Standby, obj: &c_void) -> bool {
         match self {
-            Self::Standby => standby::on_before_render_object(title_menu_modifier, obj),
+            Self::Standby => standby.on_before_render_object(obj),
             Self::Session(_) => true,
         }
     }
@@ -125,13 +112,13 @@ impl State {
     pub fn on_before_render_text(
         &self,
         th19: &Th19,
-        title_menu_modifier: &TitleMenuModifier,
+        standby: &Standby,
         text_renderer: &c_void,
         text: &mut RenderingText,
     ) {
         match self {
             Self::Standby => {
-                standby::on_before_render_text(th19, title_menu_modifier, text_renderer, text);
+                standby.on_before_render_text(th19, text_renderer, text);
             }
             Self::Session(_) => {}
         }
@@ -141,13 +128,12 @@ impl State {
         &self,
         features: &[Features],
         th19: &Th19,
-        title_menu_modifier: &TitleMenuModifier,
-        lobby: &Lobby,
+        standby: &Standby,
         text_renderer: &c_void,
     ) {
         match self {
             Self::Standby => {
-                standby::on_render_texts(th19, title_menu_modifier, lobby, text_renderer);
+                standby.on_render_texts(th19, text_renderer);
             }
             Self::Session(session) => {
                 session.on_render_texts(features, th19, text_renderer);

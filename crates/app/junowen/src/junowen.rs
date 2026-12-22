@@ -1,23 +1,18 @@
 use std::ffi::c_void;
 
 use junowen_direct3d::Direct3DDeviceEventListener;
-use junowen_th19::{
-    Th19, Th19EventListener,
-    structs::{app::ScreenId, others::RenderingText},
-};
+use junowen_th19::{Th19, Th19EventListener, structs::others::RenderingText};
 use windows::Win32::Graphics::Direct3D9::IDirect3DDevice9;
 
 use crate::{
     file::{Features, SettingsRepo},
-    lobby::{self, Lobby, TitleMenuModifier},
-    state::State,
+    state::{State, standby::Standby},
 };
 
 pub struct Junowen {
     features: Vec<Features>,
     th19: &'static mut Th19,
-    title_menu_modifier: TitleMenuModifier,
-    lobby: Lobby,
+    standby: Standby,
     state: State,
     old_p1_idx: u32,
 }
@@ -27,8 +22,7 @@ impl Junowen {
         Self {
             features: settings_repo.features().await,
             th19,
-            title_menu_modifier: TitleMenuModifier::new(),
-            lobby: Lobby::new(settings_repo),
+            standby: Standby::new(settings_repo),
             state: State::Standby,
             old_p1_idx: 0,
         }
@@ -37,34 +31,27 @@ impl Junowen {
 
 impl Th19EventListener for Junowen {
     fn on_input_players(&mut self) {
-        let (changed, menu_opt) = self.state.update_state(self.th19, &mut self.lobby);
+        let (changed, menu_opt) = self.state.update_state(self.th19, &mut self.standby);
         self.state
             .update_th19_on_input_players(changed, menu_opt, self.th19);
     }
 
     fn on_input_menu(&mut self) {
-        self.state
-            .on_input_menu(self.th19, &mut self.title_menu_modifier, &mut self.lobby);
+        self.state.on_input_menu(self.th19, &mut self.standby);
     }
 
     fn on_before_render_object(&self, obj: &c_void) -> bool {
-        self.state
-            .on_before_render_object(&self.title_menu_modifier, obj)
+        self.state.on_before_render_object(&self.standby, obj)
     }
 
     fn on_before_render_text(&self, text_renderer: &c_void, text: &mut RenderingText) {
         self.state
-            .on_before_render_text(self.th19, &self.title_menu_modifier, text_renderer, text);
+            .on_before_render_text(self.th19, &self.standby, text_renderer, text);
     }
 
     fn on_render_texts(&self, text_renderer: &c_void) {
-        self.state.on_render_texts(
-            &self.features,
-            self.th19,
-            &self.title_menu_modifier,
-            &self.lobby,
-            text_renderer,
-        );
+        self.state
+            .on_render_texts(&self.features, self.th19, &self.standby, text_renderer);
     }
 
     fn on_round_over(&mut self) {
@@ -95,16 +82,6 @@ impl Direct3DDeviceEventListener for &Junowen {
     }
 
     fn on_before_present(&self, device: &IDirect3DDevice9) {
-        if !self.title_menu_modifier.selected_junowen() {
-            return;
-        }
-        let Some(main_menu) = self.th19.app().main_loop_tasks().find_main_menu() else {
-            return;
-        };
-        if main_menu.screen_id() != ScreenId::PlayerMatchupSelect {
-            return;
-        }
-
-        lobby::overlay(device, &self.lobby, self.th19.window_inner());
+        self.standby.render_overlay(self.th19, device);
     }
 }

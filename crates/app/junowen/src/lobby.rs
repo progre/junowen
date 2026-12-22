@@ -1,203 +1,148 @@
-mod common_menu;
-mod helper;
-mod overlay;
-mod pure_p2p_guest;
-mod pure_p2p_offerer;
-mod pure_p2p_scenes;
-mod room;
-mod root;
-mod signaling_code;
-mod text_layout;
-mod title_menu_modifier;
+mod game_gateway;
+mod matchmaker_gateway;
+mod menu_gateway;
+mod p2p_signaling_gateway;
+mod settings_gateway;
+mod translator_gateway;
 
 use std::ffi::c_void;
 
-use getset::{Getters, MutGetters};
-use junowen_th19::{Th19, structs::input_devices::InputValue};
-
-use crate::{
-    file::SettingsRepo,
-    signaling::waiting_for_match::{
-        WaitingForMatch, WaitingForOpponent, WaitingForOpponentInReservedRoom,
-        WaitingForSpectatorHost,
-    },
+use junowen_lobby::{LobbyScreen, TitleMenuModifier};
+use junowen_th19::{
+    Th19,
+    structs::{app::MainMenu, others::RenderingText},
 };
+use windows::Win32::Graphics::Direct3D9::IDirect3DDevice9;
+
+use crate::{file::SettingsRepo, signaling::waiting_for_match::WaitingForMatch};
 
 use self::{
-    common_menu::LobbyScene,
-    helper::overlay_description,
-    pure_p2p_scenes::PureP2pScenes,
-    room::{reserved::ReservedRoom, shared::SharedRoom, tcp_signaling::TcpSignaling},
-    root::Root,
+    game_gateway::{GameTextEditGateway, GameTextRendererGateway, GameWindowGateway, object_id},
+    matchmaker_gateway::MatchmakerGateway,
+    menu_gateway::{GameMenuGateway, GameMenuInputGateway},
+    settings_gateway::LobbySettingsGateway,
+    translator_gateway::TranslatorGateway,
 };
 
-pub use overlay::{OverlayText, overlay};
-pub use title_menu_modifier::TitleMenuModifier;
+fn find_main_menu(th19: &Th19) -> Option<GameMenuGateway<&MainMenu>> {
+    th19.app()
+        .main_loop_tasks()
+        .find_main_menu()
+        .map(GameMenuGateway)
+}
 
-#[derive(MutGetters, Getters)]
 pub struct Lobby {
     settings_repo: SettingsRepo,
-    scene: LobbyScene,
-    prev_scene: LobbyScene,
-    root: Root,
-    shared_room: SharedRoom,
-    reserved_room: ReservedRoom,
-    tcp_signaling: TcpSignaling,
-    pure_p2p: PureP2pScenes,
-    prev_input: InputValue,
-    #[getset(get = "pub", get_mut = "pub")]
-    waiting_for_match: Option<WaitingForMatch>,
+    title_menu_modifier: TitleMenuModifier,
+    lobby_screen: LobbyScreen<MatchmakerGateway>,
 }
 
 impl Lobby {
     pub fn new(settings_repo: SettingsRepo) -> Self {
         Self {
             settings_repo,
-            scene: LobbyScene::Root,
-            prev_scene: LobbyScene::Root,
-            root: Root::new(),
-            waiting_for_match: None,
-            shared_room: SharedRoom::new(),
-            reserved_room: ReservedRoom::new(),
-            tcp_signaling: TcpSignaling::new(),
-            pure_p2p: PureP2pScenes::default(),
-            prev_input: InputValue::full(),
+            title_menu_modifier: TitleMenuModifier::new(),
+            lobby_screen: LobbyScreen::new(),
         }
     }
 
     pub fn clear_input(&mut self) {
-        self.prev_input = InputValue::full();
+        self.lobby_screen.clear_input();
     }
 
-    pub fn on_input_menu(&mut self, th19: &mut Th19) {
-        self.prev_scene = self.scene;
-        let current_input = th19.menu_input().current();
-        th19.menu_input_mut().set_current(InputValue::empty());
-
-        if let Some(scene) = match self.scene {
-            LobbyScene::Root => self
-                .root
-                .on_input_menu(current_input, self.prev_input, th19),
-            LobbyScene::SharedRoom => {
-                let mut waiting = match self.waiting_for_match.take() {
-                    Some(WaitingForMatch::Opponent(WaitingForOpponent::SharedRoom(waiting))) => {
-                        Some(waiting)
-                    }
-                    _ => None,
-                };
-                let ret = self.shared_room.on_input_menu(
-                    &self.settings_repo,
-                    current_input,
-                    self.prev_input,
-                    th19,
-                    &mut waiting,
-                );
-                self.waiting_for_match = waiting
-                    .map(WaitingForOpponent::SharedRoom)
-                    .map(WaitingForMatch::Opponent);
-                ret
-            }
-            LobbyScene::ReservedRoom => self.reserved_room.on_input_menu(
-                &self.settings_repo,
-                current_input,
-                self.prev_input,
-                th19,
-                &mut self.waiting_for_match,
-            ),
-            LobbyScene::TcpSignaling => {
-                let mut waiting = match self.waiting_for_match.take() {
-                    Some(WaitingForMatch::Opponent(WaitingForOpponent::TcpSignaling(waiting))) => {
-                        Some(waiting)
-                    }
-                    _ => None,
-                };
-                let ret = self.tcp_signaling.on_input_menu(
-                    &self.settings_repo,
-                    current_input,
-                    self.prev_input,
-                    th19,
-                    &mut waiting,
-                );
-                self.waiting_for_match = waiting
-                    .map(WaitingForOpponent::TcpSignaling)
-                    .map(WaitingForMatch::Opponent);
-                ret
-            }
-            scene @ (LobbyScene::PureP2pHost
-            | LobbyScene::PureP2pGuest
-            | LobbyScene::PureP2pSpectator) => self.pure_p2p.on_input_menu(
-                scene,
-                current_input,
-                self.prev_input,
-                th19,
-                &mut self.waiting_for_match,
-            ),
-        } {
-            self.scene = scene;
-            self.prev_input = InputValue::full();
-        } else {
-            self.prev_input = current_input;
+    pub fn on_input_menu(
+        &mut self,
+        th19: &mut Th19,
+        waiting_for_match: &mut Option<WaitingForMatch>,
+    ) {
+        let Some(main_menu) = th19.app_mut().main_loop_tasks_mut().find_main_menu_mut() else {
+            return;
+        };
+        let input = th19.menu_input_mut();
+        let mut menu = GameMenuInputGateway {
+            th19,
+            main_menu: GameMenuGateway(main_menu),
+            input,
+        };
+        self.title_menu_modifier.on_input_menu(&mut menu);
+        if !self.title_menu_modifier.start_lobby(&menu) {
+            return;
         }
+        let settings = LobbySettingsGateway {
+            settings_repo: &self.settings_repo,
+            th19,
+        };
+        self.lobby_screen.on_input_menu(
+            &mut menu,
+            &MatchmakerGateway,
+            &settings,
+            waiting_for_match,
+        );
     }
 
-    pub fn on_render_texts(&self, th19: &Th19, text_renderer: &c_void) {
-        match self.prev_scene {
-            LobbyScene::Root => self.root.on_render_texts(th19, text_renderer),
-            LobbyScene::SharedRoom => {
-                let waiting = self.waiting_for_match.as_ref().and_then(|x| match x {
-                    WaitingForMatch::Opponent(WaitingForOpponent::SharedRoom(waiting)) => {
-                        Some(waiting)
-                    }
-                    _ => None,
-                });
-                self.shared_room
-                    .on_render_texts(waiting, th19, text_renderer);
-            }
-            LobbyScene::ReservedRoom => match &self.waiting_for_match {
-                Some(WaitingForMatch::Opponent(WaitingForOpponent::ReservedRoom(waiting))) => {
-                    self.reserved_room
-                        .on_render_texts(Some(waiting), th19, text_renderer);
-                }
-                Some(WaitingForMatch::SpectatorHost(WaitingForSpectatorHost::ReservedRoom(
-                    waiting,
-                ))) => {
-                    self.reserved_room
-                        .on_render_texts(Some(waiting), th19, text_renderer);
-                }
-                _ => {
-                    let none: Option<&WaitingForOpponentInReservedRoom> = None;
-                    self.reserved_room
-                        .on_render_texts(none, th19, text_renderer);
-                }
+    pub fn on_before_render_text(
+        &self,
+        th19: &Th19,
+        text_renderer: &c_void,
+        text: &mut RenderingText,
+    ) {
+        let Some(main_menu) = find_main_menu(th19) else {
+            return;
+        };
+        self.title_menu_modifier.on_before_render_text(
+            &main_menu,
+            &mut GameTextEditGateway {
+                text,
+                window_inner: th19.window_inner(),
             },
-            LobbyScene::TcpSignaling => {
-                let waiting = self.waiting_for_match.as_ref().and_then(|x| match x {
-                    WaitingForMatch::Opponent(WaitingForOpponent::TcpSignaling(waiting)) => {
-                        Some(waiting)
-                    }
-                    _ => None,
-                });
-                self.tcp_signaling
-                    .on_render_texts(waiting, th19, text_renderer);
-            }
-            scene @ (LobbyScene::PureP2pHost
-            | LobbyScene::PureP2pGuest
-            | LobbyScene::PureP2pSpectator) => {
-                self.pure_p2p.on_render_texts(scene, th19, text_renderer)
-            }
-        }
+            &GameTextRendererGateway {
+                th19,
+                text_renderer,
+            },
+        );
     }
 
-    pub fn overlay_texts(&self) -> Vec<OverlayText> {
-        let waiting = self.waiting_for_match.is_some();
-        match self.scene {
-            LobbyScene::Root => overlay_description(self.root.text()),
-            LobbyScene::SharedRoom => overlay_description(self.shared_room.text(waiting)),
-            LobbyScene::ReservedRoom => vec![],
-            LobbyScene::TcpSignaling => overlay_description(self.tcp_signaling.text(waiting)),
-            scene @ (LobbyScene::PureP2pHost
-            | LobbyScene::PureP2pGuest
-            | LobbyScene::PureP2pSpectator) => self.pure_p2p.overlay_texts(scene),
+    pub fn on_render_texts(
+        &self,
+        th19: &Th19,
+        text_renderer: &c_void,
+        waiting_for_match: &Option<WaitingForMatch>,
+    ) {
+        let Some(main_menu) = find_main_menu(th19) else {
+            return;
+        };
+        if !self.title_menu_modifier.is_lobby(&main_menu) {
+            return;
         }
+        let renderer = GameTextRendererGateway {
+            th19,
+            text_renderer,
+        };
+        self.lobby_screen
+            .on_render_texts(waiting_for_match, &renderer, &TranslatorGateway);
+    }
+
+    pub fn hides_object(&self, obj: &c_void) -> bool {
+        self.title_menu_modifier.hides_object(object_id(obj))
+    }
+
+    pub fn render_overlay(
+        &self,
+        th19: &Th19,
+        device: &IDirect3DDevice9,
+        waiting_for_match: &Option<WaitingForMatch>,
+    ) {
+        let Some(main_menu) = find_main_menu(th19) else {
+            return;
+        };
+        if !self.title_menu_modifier.is_lobby(&main_menu) {
+            return;
+        }
+        self.lobby_screen.render_overlay(
+            waiting_for_match,
+            device,
+            &GameWindowGateway(th19.window_inner()),
+            &TranslatorGateway,
+        );
     }
 }

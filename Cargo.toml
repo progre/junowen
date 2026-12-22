@@ -13,6 +13,7 @@ members = [
   "crates/app/th19loader",
   "crates/features/junowen-connection",
   "crates/features/junowen-direct3d",
+  "crates/features/junowen-lobby",
   "crates/features/junowen-th19",
 ]
 default-members = ["crates/app/junowen"]
@@ -32,6 +33,7 @@ derive-new = "0.6.0"
 getset = "0.1.2"
 junowen-connection = { path = "./crates/features/junowen-connection" }
 junowen-direct3d = { path = "./crates/features/junowen-direct3d" }
+junowen-lobby = { path = "./crates/features/junowen-lobby" }
 junowen-th19 = { path = "./crates/features/junowen-th19" }
 rmp-serde = "1.3.0"
 serde = { version = "1.0.217", features = ["derive"] }
