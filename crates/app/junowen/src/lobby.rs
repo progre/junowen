@@ -123,7 +123,7 @@ impl Lobby {
     }
 
     pub fn hides_object(&self, obj: &c_void) -> bool {
-        self.title_menu_modifier.hides_object(object_id(obj))
+        self.title_menu_modifier.hides_object(|| object_id(obj))
     }
 
     pub fn render_overlay(

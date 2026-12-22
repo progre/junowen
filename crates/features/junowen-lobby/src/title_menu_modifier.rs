@@ -43,8 +43,8 @@ impl TitleMenuModifier {
         true
     }
 
-    pub fn hides_object(&self, object_id: u32) -> bool {
-        self.selected_junowen && (0xb4..=0xc0).contains(&object_id)
+    pub fn hides_object(&self, read_object_id: impl FnOnce() -> u32) -> bool {
+        self.selected_junowen && (0xb4..=0xc0).contains(&read_object_id())
     }
 
     pub fn on_input_menu(&mut self, menu: &mut impl GameMenuInput) {
