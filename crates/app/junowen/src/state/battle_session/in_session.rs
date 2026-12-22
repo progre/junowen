@@ -3,7 +3,7 @@ use std::{borrow::Cow, ffi::c_void};
 use junowen_th19::{Th19, structs::settings::GameSettings};
 
 use crate::{
-    signaling::waiting_for_match::{WaitingForPureP2pSpectator, WaitingForSpectator},
+    signaling::{WaitingForPureP2pSpectator, WaitingForSpectator},
     state::render_parts::{render_footer, render_game_settings, render_names},
 };
 

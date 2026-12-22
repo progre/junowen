@@ -14,7 +14,7 @@ use junowen_th19::{
 };
 use windows::Win32::Graphics::Direct3D9::IDirect3DDevice9;
 
-use crate::{file::SettingsRepo, signaling::waiting_for_match::WaitingForMatch};
+use crate::{file::SettingsRepo, signaling::WaitingForMatch};
 
 use self::{
     game_gateway::{GameTextEditGateway, GameTextRendererGateway, GameWindowGateway, object_id},

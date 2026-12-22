@@ -6,7 +6,7 @@ use junowen_th19::{Th19, structs::app::MainMenu, structs::settings::GameSettings
 use crate::{
     file::Features,
     session::{BattleSession as BattleSessionProps, SpectatorSession as SpectatorSessionProps},
-    signaling::waiting_for_match::WaitingForSpectator,
+    signaling::WaitingForSpectator,
     state::{battle_session::BattleSession, spectator_session::SpectatorSession},
 };
 

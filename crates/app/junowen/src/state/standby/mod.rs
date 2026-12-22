@@ -7,7 +7,9 @@ use tracing::trace;
 use windows::Win32::Graphics::Direct3D9::IDirect3DDevice9;
 
 use crate::{
-    file::SettingsRepo, lobby::Lobby, signaling::waiting_for_match::WaitingForMatch,
+    file::SettingsRepo,
+    lobby::Lobby,
+    signaling::{MatchedSession, WaitingForMatch},
     state::session::Session,
 };
 
@@ -34,34 +36,24 @@ impl Standby {
 
     fn try_into_session(&mut self, th19: &Th19) -> Option<Session> {
         let old_waiting = self.waiting_for_match.take()?;
-        if let Some(main_menu) = th19.app().main_loop_tasks().find_main_menu() {
-            if main_menu.screen_id() == ScreenId::OnlineVSMode {
-                return None;
-            }
+        if let Some(main_menu) = th19.app().main_loop_tasks().find_main_menu()
+            && main_menu.screen_id() == ScreenId::OnlineVSMode
+        {
+            return None;
         }
-        match old_waiting {
-            WaitingForMatch::Opponent(waiting) => {
-                match waiting.try_into_session_and_waiting_for_spectator() {
-                    Ok((session, waiting)) => {
-                        trace!("session received");
-                        Some(Session::battle_session(session, waiting))
-                    }
-                    Err(waiting) => {
-                        self.waiting_for_match = Some(WaitingForMatch::Opponent(waiting));
-                        None
-                    }
-                }
+        match old_waiting.try_into_session() {
+            Ok(MatchedSession::Battle(session, waiting)) => {
+                trace!("session received");
+                Some(Session::battle_session(session, waiting))
             }
-            WaitingForMatch::SpectatorHost(waiting) => match waiting.try_into_session() {
-                Ok(session) => {
-                    trace!("session received");
-                    Some(Session::spectator_session(session))
-                }
-                Err(waiting) => {
-                    self.waiting_for_match = Some(WaitingForMatch::SpectatorHost(waiting));
-                    None
-                }
-            },
+            Ok(MatchedSession::Spectator(session)) => {
+                trace!("session received");
+                Some(Session::spectator_session(session))
+            }
+            Err(waiting) => {
+                self.waiting_for_match = Some(waiting);
+                None
+            }
         }
     }
 

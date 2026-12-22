@@ -11,7 +11,7 @@ use crate::{
         BattleSession, GameInitial, PlayerGameInitial, RoundInitial, SpectatorHostSession,
         SpectatorInitial,
     },
-    signaling::waiting_for_match::WaitingForSpectator,
+    signaling::WaitingForSpectator,
 };
 
 fn current_round_initial(th19: &Th19) -> RoundInitial {

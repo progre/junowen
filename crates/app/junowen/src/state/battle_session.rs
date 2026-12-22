@@ -14,8 +14,7 @@ use junowen_th19::{
 };
 
 use crate::{
-    file::Features, session::BattleSession as BattleSessionProps,
-    signaling::waiting_for_match::WaitingForSpectator,
+    file::Features, session::BattleSession as BattleSessionProps, signaling::WaitingForSpectator,
 };
 
 use self::in_session::RenderingStatus;

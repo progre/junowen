@@ -13,7 +13,7 @@ use junowen_th19::{Th19, structs::app::MainMenu};
 use tokio::sync::mpsc;
 use tracing::info;
 
-use crate::{session::SpectatorHostSession, signaling::Signaling};
+use crate::{session::SpectatorHostSession, signaling::code_exchange::Signaling};
 
 fn try_start_signaling(th19: &Th19) -> Option<WaitingForPureP2pSpectator> {
     let Ok(ok) = get_clipboard_string() else {
@@ -97,10 +97,11 @@ impl WaitingForPureP2pSpectator {
             Self::Standby { pushed, .. } => {
                 let prev_pushed = *pushed;
                 *pushed = current_pushed;
-                if !prev_pushed && current_pushed {
-                    if let Some(new_state) = try_start_signaling(th19) {
-                        *self = new_state;
-                    }
+                if !prev_pushed
+                    && current_pushed
+                    && let Some(new_state) = try_start_signaling(th19)
+                {
+                    *self = new_state;
                 }
                 Ok(())
             }
@@ -109,11 +110,12 @@ impl WaitingForPureP2pSpectator {
             } => {
                 let prev_pushed = *pushed;
                 *pushed = current_pushed;
-                if !prev_pushed && current_pushed {
-                    if let Some(new_state) = try_start_signaling(th19) {
-                        *self = new_state;
-                        return Ok(());
-                    }
+                if !prev_pushed
+                    && current_pushed
+                    && let Some(new_state) = try_start_signaling(th19)
+                {
+                    *self = new_state;
+                    return Ok(());
                 }
                 signaling.recv();
                 let Some(answer) = signaling.answer() else {
@@ -143,10 +145,11 @@ impl WaitingForPureP2pSpectator {
             Self::SignalingCodeSent { pushed, .. } => {
                 let prev_pushed = *pushed;
                 *pushed = current_pushed;
-                if !prev_pushed && current_pushed {
-                    if let Some(new_state) = try_start_signaling(th19) {
-                        *self = new_state;
-                    }
+                if !prev_pushed
+                    && current_pushed
+                    && let Some(new_state) = try_start_signaling(th19)
+                {
+                    *self = new_state;
                 }
                 Ok(())
             }
